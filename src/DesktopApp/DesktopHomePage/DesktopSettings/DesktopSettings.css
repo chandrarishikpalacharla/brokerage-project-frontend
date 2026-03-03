@@ -1,0 +1,152 @@
+.desktop-settings-page {
+  width: 100%;
+  max-width: 680px;
+  padding: 40px 32px;
+  font-family: 'Inter', -apple-system, sans-serif;
+  color: #111;
+}
+
+.settings-loading {
+  padding: 40px;
+  color: #888;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+/* Header */
+.desktop-settings-header {
+  margin-bottom: 24px;
+}
+
+.desktop-settings-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.3px;
+}
+
+.desktop-settings-subtitle {
+  font-size: 14px;
+  color: #888;
+  margin: 0;
+}
+
+/* Dividers */
+.desktop-divider {
+  border-top: 1px solid #f0f0f0;
+  margin: 24px 0;
+}
+
+.desktop-inline-divider {
+  border-top: 1px solid #f5f5f5;
+}
+
+/* Section Layout */
+.desktop-section {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.desktop-section-label {
+  width: 140px;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  padding-top: 2px;
+}
+
+.desktop-section-body {
+  flex: 1;
+}
+
+/* Profile */
+.desktop-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.desktop-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #111;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.desktop-profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.desktop-user-name {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.desktop-user-email {
+  font-size: 13px;
+  color: #888;
+}
+
+/* Account Fields */
+.desktop-field-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.desktop-field-key {
+  color: #555;
+}
+
+.desktop-field-value {
+  color: #111;
+  font-weight: 500;
+}
+
+/* Logout */
+.desktop-logout-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.desktop-logout-title {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.desktop-logout-sub {
+  font-size: 13px;
+  color: #888;
+}
+
+.desktop-logout-btn {
+  padding: 8px 18px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.desktop-logout-btn:hover {
+  background-color: #c82333;
+}

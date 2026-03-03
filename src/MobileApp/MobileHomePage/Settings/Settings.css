@@ -1,0 +1,123 @@
+.mobile-settings-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f5f5f7;
+  font-family: 'Inter', -apple-system, sans-serif;
+  padding: 0 0 40px 0;
+}
+
+.mobile-loading {
+  padding: 24px;
+  color: #888;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+/* Profile Banner */
+.mobile-profile-banner {
+  width: 100%;
+  background-color: #111;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px 32px;
+  gap: 8px;
+}
+
+.mobile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #111;
+  font-size: 28px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.mobile-user-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+}
+
+.mobile-user-email {
+  font-size: 13px;
+  color: #aaa;
+  margin: 0;
+}
+
+/* Info Card */
+.mobile-card {
+  width: calc(100% - 32px);
+  margin-top: 24px;
+  background-color: #fff;
+  border-radius: 14px;
+  padding: 0 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.mobile-card-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 14px 0 6px;
+}
+
+.mobile-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  font-size: 15px;
+}
+
+.mobile-detail-key {
+  color: #111;
+  font-weight: 500;
+}
+
+.mobile-detail-value {
+  color: #555;
+  font-size: 14px;
+  max-width: 60%;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-row-divider {
+  border-top: 1px solid #f0f0f0;
+}
+
+/* Logout Button */
+.mobile-logout-btn {
+  width: calc(100% - 32px);
+  margin-top: 24px;
+  padding: 16px;
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.mobile-logout-btn:hover {
+  background-color: #c82333;
+}
+
+.mobile-logout-btn:active {
+  background-color: #b21f2d;
+  transform: scale(0.98);
+}
