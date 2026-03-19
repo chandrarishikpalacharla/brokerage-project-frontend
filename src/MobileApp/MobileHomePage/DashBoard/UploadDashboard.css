@@ -1,0 +1,403 @@
+.ud-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.ud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ud-title {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0 0 2px;
+  color: #1a1a1a;
+}
+
+.ud-sub {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+}
+
+.ud-refresh-btn {
+  padding: 7px 16px;
+  font-size: 13px;
+  border: 0.5px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  color: #555;
+  transition: 0.2s ease;
+}
+
+.ud-refresh-btn:hover {
+  background: #f5f5f5;
+  color: #1a1a1a;
+}
+
+/* ── states ── */
+.ud-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 12px;
+  color: #888;
+  font-size: 14px;
+}
+
+.ud-state--error {
+  color: #d85a30;
+}
+
+.ud-empty {
+  margin: 0;
+  font-size: 14px;
+}
+
+.ud-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #eee;
+  border-top-color: #007bff;
+  border-radius: 50%;
+  animation: ud-spin 0.7s linear infinite;
+}
+
+@keyframes ud-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── table ── */
+.ud-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+
+.ud-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.ud-table thead tr {
+  background: #f9f9f9;
+  border-bottom: 1px solid #eee;
+}
+
+.ud-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 500;
+  color: #555;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.ud-row {
+  border-bottom: 0.5px solid #f0f0f0;
+  transition: background 0.15s;
+}
+
+.ud-row:last-child {
+  border-bottom: none;
+}
+
+.ud-row:hover {
+  background: #fafafa;
+}
+
+.ud-table td {
+  padding: 12px 16px;
+  vertical-align: middle;
+}
+
+.ud-filename {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #1a1a1a;
+  white-space: nowrap;
+}
+
+.ud-file-icon {
+  font-size: 16px;
+}
+
+.ud-muted {
+  color: #666;
+  font-size: 13px;
+}
+
+/* ── badges ── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badge--done {
+  background: #eaf3de;
+  color: #3b6d11;
+}
+
+.badge--progress {
+  background: #e6f1fb;
+  color: #185fa5;
+}
+
+.badge--failed {
+  background: #fcebeb;
+  color: #a32d2d;
+}
+
+.badge--cancelled {
+  background: #f1efe8;
+  color: #5f5e5a;
+}
+
+/* ── action buttons ── */
+.ud-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ud-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 0.5px solid #ddd;
+  background: white;
+  transition: 0.15s ease;
+  white-space: nowrap;
+}
+
+.ud-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ud-btn--view:not(:disabled):hover {
+  background: #f0f0f0;
+  color: #1a1a1a;
+}
+
+.ud-btn--download {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.ud-btn--download:not(:disabled):hover {
+  background: #0056b3;
+  border-color: #0056b3;
+}
+
+/* ── pagination ── */
+.ud-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.ud-page-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  border: 0.5px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  color: #555;
+  transition: 0.15s;
+}
+
+.ud-page-btn:hover:not(:disabled) {
+  background: #f5f5f5;
+  color: #1a1a1a;
+}
+
+.ud-page-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.ud-page-numbers {
+  display: flex;
+  gap: 4px;
+}
+
+.ud-page-num {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+  border: 0.5px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  color: #555;
+  transition: 0.15s;
+}
+
+.ud-page-num:hover {
+  background: #f5f5f5;
+}
+
+.ud-page-num--active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+/* ── delete button ── */
+.ud-btn--delete {
+  color: #c0392b;
+  border-color: #f5c6c6;
+}
+
+.ud-btn--delete:not(:disabled):hover {
+  background: #fff0f0;
+}
+
+/* ── confirm dialog ── */
+.ud-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.ud-confirm-box {
+  background: white;
+  border-radius: 10px;
+  padding: 24px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.ud-confirm-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: #1a1a1a;
+}
+
+.ud-confirm-msg {
+  font-size: 13px;
+  color: #555;
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+.ud-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.ud-btn--cancel {
+  padding: 8px 16px;
+  font-size: 13px;
+  border: 0.5px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  color: #555;
+}
+
+.ud-btn--cancel:hover {
+  background: #f5f5f5;
+}
+
+.ud-btn--confirm-delete {
+  padding: 8px 16px;
+  font-size: 13px;
+  border: none;
+  border-radius: 6px;
+  background: #e53935;
+  color: white;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.ud-btn--confirm-delete:hover {
+  background: #c62828;
+}
+
+.badge--deleting {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+/* ── delete progress bar ── */
+.ud-delete-progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ud-delete-bar-track {
+  width: 80px;
+  height: 4px;
+  background: #f0e6e6;
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ud-delete-bar {
+  height: 4px;
+  background: #e53935;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  min-width: 2px;
+}
+
+.ud-delete-pct {
+  font-size: 11px;
+  color: #e53935;
+  white-space: nowrap;
+}
+
+.badge--waiting {
+  background: #fff8e1;
+  color: #f57f17;
+}
+
+.ud-btn--csv {
+  background: #28a745;
+  color: white;
+  border-color: #28a745;
+}
+
+.ud-btn--csv:not(:disabled):hover {
+  background: #1e7e34;
+  border-color: #1e7e34;
+}
+
+.ud-download-bar {
+  height: 4px;
+  background: #007bff;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  min-width: 2px;
+}

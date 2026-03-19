@@ -1,0 +1,322 @@
+/* ══════════════════════════════════════════
+   ADMIN PANEL — matches DashBoard aesthetic
+   Clean, minimal, professional
+   ══════════════════════════════════════════ */
+
+.admin-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  animation: admin-fadein 0.2s ease;
+}
+
+@keyframes admin-fadein {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── header ── */
+.admin-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.admin-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 2px;
+  color: #1a1a1a;
+  letter-spacing: -0.3px;
+}
+
+.admin-sub {
+  font-size: 13px;
+  color: #999;
+  margin: 0;
+}
+
+/* ── tabs ── */
+.admin-tabs {
+  display: flex;
+  gap: 2px;
+  background: #f4f4f4;
+  border-radius: 8px;
+  padding: 4px;
+  width: fit-content;
+}
+
+.admin-tab {
+  padding: 7px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  background: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #888;
+  transition: all 0.15s ease;
+}
+
+.admin-tab:hover { color: #333; background: rgba(0,0,0,0.04); }
+
+.admin-tab--active {
+  background: white;
+  color: #1a1a1a;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.admin-content { width: 100%; }
+
+/* ── section ── */
+.admin-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: admin-fadein 0.15s ease;
+}
+
+.admin-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  color: #1a1a1a;
+}
+
+/* ── form card ── */
+.admin-form-card {
+  background: #fafafa;
+  border: 1px solid #ebebeb;
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-form-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  color: #1a1a1a;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.admin-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ── inputs ── */
+.admin-input {
+  padding: 8px 12px;
+  font-size: 13px;
+  border: 1px solid #e0e0e0;
+  border-radius: 7px;
+  background: white;
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+  box-sizing: border-box;
+  color: #1a1a1a;
+}
+
+.admin-input:focus { border-color: #1a1a1a; }
+.admin-input--wide { width: 100%; }
+
+.admin-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 5px;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── buttons ── */
+.admin-btn {
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 7px;
+  cursor: pointer;
+  border: 1px solid #e0e0e0;
+  background: white;
+  color: #555;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.admin-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.admin-btn--primary {
+  background: #1a1a1a;
+  color: white;
+  border-color: #1a1a1a;
+}
+.admin-btn--primary:not(:disabled):hover {
+  background: #333;
+  border-color: #333;
+}
+
+.admin-btn--ghost { background: white; }
+.admin-btn--ghost:hover { background: #f5f5f5; color: #1a1a1a; }
+
+.admin-btn--danger { color: #c0392b; border-color: #f5c6c6; }
+.admin-btn--danger:not(:disabled):hover { background: #fff0f0; border-color: #e74c3c; }
+
+.admin-btn--warn   { color: #d35400; border-color: #fde3cc; }
+.admin-btn--warn:not(:disabled):hover { background: #fff8f0; }
+
+.admin-btn--success { color: #27ae60; border-color: #c3e6cb; }
+.admin-btn--success:not(:disabled):hover { background: #f0fff4; }
+
+.admin-btn--sm { padding: 5px 10px; font-size: 12px; }
+
+/* ── table ── */
+.admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #ebebeb;
+  border-radius: 10px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.admin-table thead tr {
+  background: #f9f9f9;
+  border-bottom: 1px solid #ebebeb;
+}
+
+.admin-table th {
+  padding: 11px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #666;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.admin-row {
+  border-bottom: 0.5px solid #f2f2f2;
+  transition: background 0.1s;
+}
+.admin-row:last-child { border-bottom: none; }
+.admin-row:hover { background: #fafafa; }
+.admin-table td { padding: 12px 16px; vertical-align: middle; }
+
+.admin-muted  { color: #777; font-size: 13px; }
+.admin-filename { font-weight: 500; color: #1a1a1a; }
+.admin-actions  { display: flex; gap: 8px; align-items: center; }
+
+/* ── role select ── */
+.admin-role-select {
+  padding: 5px 8px;
+  font-size: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  color: #1a1a1a;
+  outline: none;
+}
+.admin-role-select:focus { border-color: #1a1a1a; }
+
+/* ── chain builder ── */
+.admin-chain-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.admin-chain-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-chain-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fafafa;
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+  padding: 11px 14px;
+  transition: border-color 0.15s;
+}
+.admin-chain-step:hover { border-color: #d0d0d0; }
+
+.admin-chain-step-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.admin-chain-step-num {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  white-space: nowrap;
+  min-width: 44px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.admin-chain-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-top: 4px;
+}
+
+/* ── states ── */
+.admin-state {
+  padding: 48px 20px;
+  text-align: center;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.admin-state--error { color: #c0392b; }
+
+/* ── badges (reuse from UploadDashboard) ── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge--done     { background: #eaf3de; color: #3b6d11; }
+.badge--failed   { background: #fcebeb; color: #a32d2d; }
+.badge--progress { background: #e6f1fb; color: #185fa5; }

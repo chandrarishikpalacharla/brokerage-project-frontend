@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import './MobileLoginPage.css'; // Reuse the same CSS
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { registerUser } from '../../Api';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
@@ -16,8 +16,10 @@ const MobileCreateAccount = () => {
   const [message, setMessage] = useState("");      // stores success or error
 const [messageType, setMessageType] = useState(""); // "success" or "error"
 
+  const navigate = useNavigate()
   const handleCreateAccount = async () => {
     setLoading(true);
+
     setMessage("");       // clear previous messages
     setMessageType("");
 
@@ -30,6 +32,7 @@ const [messageType, setMessageType] = useState(""); // "success" or "error"
         setTimeout(() => {
             setMessage("");
             setMessageType("");
+            navigate("/")
         }, 2000);
     }  catch (error) {
     // error.response.data is already "Email already exists" etc.

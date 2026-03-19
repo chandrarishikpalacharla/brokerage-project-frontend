@@ -1,12 +1,23 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { logout } from '../../../Jwt';
 import { useNavigate } from 'react-router-dom';
 import { UserContext } from '../../../UserProvider';
+import {getMyChain } from '../../../Api';
 import './Settings.css';
 
 const Settings = () => {
   const { user, loading } = useContext(UserContext);
   const navigate = useNavigate();
+  const [chain, setChain] = useState([]);
+  const [chainLoading, setChainLoading] = useState(true);
+
+  useEffect(() => {
+    if (!user?.email) return;
+    getMyChain()
+      .then(r => setChain(r.data))
+      .catch(() => setChain([]))
+      .finally(() => setChainLoading(false));
+  }, [user]);
 
   if (loading) return <p className="mobile-loading">Loading...</p>;
   if (!user) return null;
@@ -33,7 +44,7 @@ const Settings = () => {
         <p className="mobile-user-email">{user.email}</p>
       </div>
 
-      {/* Info Card */}
+      {/* Account Info Card */}
       <div className="mobile-card">
         <div className="mobile-card-title">Account Info</div>
 
@@ -46,6 +57,53 @@ const Settings = () => {
           <span className="mobile-detail-key">Email</span>
           <span className="mobile-detail-value">{user.email}</span>
         </div>
+        <div className="mobile-row-divider" />
+        <div className="mobile-detail-row">
+          <span className="mobile-detail-key">Role</span>
+          <span className="mobile-detail-value">{user.role}</span>
+        </div>
+      </div>
+
+      {/* Approval Flow Card */}
+      <div className="mobile-card">
+        <div className="mobile-card-title">My Approval Flow</div>
+
+        {chainLoading && (
+          <p className="mobile-detail-value" style={{ padding: '8px 0', color: '#999' }}>
+            Loading flow...
+          </p>
+        )}
+
+        {!chainLoading && chain.length === 0 && (
+          <p className="mobile-detail-value" style={{ padding: '8px 0', color: '#999' }}>
+            No approval flow assigned yet. Contact your admin.
+          </p>
+        )}
+
+        {!chainLoading && chain.length > 0 && (
+          <div className="mobile-flow-chain">
+            {chain.map((step, i) => (
+              <React.Fragment key={i}>
+                {/* Step row */}
+                <div className="mobile-flow-step">
+                  <div className="mobile-flow-badge">{step.stepOrder}</div>
+                  <div className="mobile-flow-info">
+                    <div className="mobile-flow-email">{step.approverEmail}</div>
+                    <div className="mobile-flow-label">Step {step.stepOrder} Approver</div>
+                  </div>
+                  <div className="mobile-flow-role-tag">
+                    {step.approverRole || 'Approver'}
+                  </div>
+                </div>
+
+                {/* Arrow between steps */}
+                {i < chain.length - 1 && (
+                  <div className="mobile-flow-arrow">↓</div>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Logout Button */}

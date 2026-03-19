@@ -1,0 +1,391 @@
+/* UploadProgress.css */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap');
+
+:root {
+  --bg:      #0b0e13;
+  --surface: #12161f;
+  --surf2:   #1b2130;
+
+  --border:  #23283a;
+  --border2: #303754;
+
+  --accent:  #4f7cff;
+  --green:   #3ecf8e;
+  --red:     #f56565;
+  --amber:   #f6ad55;
+
+  --text:  #e6edf3;
+  --text2: #9aa4b2;
+  --text3: #556070;
+
+  --mono:    'DM Mono', monospace;
+  --display: 'Syne', sans-serif;
+
+  --radius: 12px;
+}
+
+body {
+  background: var(--bg);
+}
+
+/* Container */
+
+.up-prog {
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  padding: 26px;
+
+  width: 100%;
+  max-width: 580px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  font-family: var(--display);
+
+  box-shadow:
+      0 8px 24px rgba(0,0,0,0.35),
+      inset 0 1px 0 rgba(255,255,255,0.02);
+
+  backdrop-filter: blur(8px);
+}
+
+/* Header */
+
+.up-prog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* File info */
+
+.up-prog__file-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.up-prog__file-icon {
+  font-size: 26px;
+}
+
+.up-prog__file-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.up-prog__file-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text2);
+  margin-top: 3px;
+}
+
+/* Status badge */
+
+.up-prog__badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+
+  padding: 4px 10px;
+  border-radius: 999px;
+
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.up-prog__badge--idle {
+  background: var(--surf2);
+  border: 1px solid var(--border2);
+  color: var(--text2);
+}
+
+.up-prog__badge--uploading {
+  background: rgba(79,124,255,.15);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.up-prog__badge--done {
+  background: rgba(62,207,142,.15);
+  border: 1px solid var(--green);
+  color: var(--green);
+}
+
+.up-prog__badge--error {
+  background: rgba(245,101,101,.15);
+  border: 1px solid var(--red);
+  color: var(--red);
+}
+
+/* Progress Phase */
+
+.up-prog__phase {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.up-prog__phase-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+}
+
+/* Progress bar */
+
+.up-prog__bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.up-prog__bar {
+  flex: 1;
+  height: 8px;
+
+  background: var(--surf2);
+  border-radius: 999px;
+
+  overflow: hidden;
+  position: relative;
+}
+
+/* bar fill */
+
+.up-prog__bar-fill {
+  height: 100%;
+
+  background: linear-gradient(
+      90deg,
+      #4f7cff,
+      #6a8dff,
+      #4f7cff
+  );
+
+  background-size: 200% 100%;
+
+  animation: progressGlow 2s linear infinite;
+
+  border-radius: 999px;
+
+  transition: width .3s ease;
+}
+
+/* done */
+
+.up-prog__bar-fill--done {
+  background: linear-gradient(90deg,#3ecf8e,#5cdba0);
+  animation: none;
+}
+
+/* error */
+
+.up-prog__bar-fill--error {
+  background: linear-gradient(90deg,#f56565,#fc8181);
+  animation: none;
+}
+
+@keyframes progressGlow {
+
+  0% { background-position: 0% }
+
+  100% { background-position: 200% }
+
+}
+
+/* shimmer */
+
+.up-prog__bar-shimmer {
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,.08),
+      transparent
+  );
+
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+
+  0%   { transform: translateX(-100%) }
+
+  100% { transform: translateX(400%) }
+
+}
+
+.up-prog__pct {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text2);
+  width: 40px;
+  text-align: right;
+}
+
+/* Status message */
+
+.up-prog__msg {
+
+  font-family: var(--mono);
+  font-size: 12px;
+
+  color: var(--text2);
+
+  padding: 10px 12px;
+
+  background: var(--surf2);
+
+  border-radius: 6px;
+
+  border-left: 3px solid var(--accent);
+}
+
+.up-prog__msg--done {
+  border-left-color: var(--green);
+  color: var(--green);
+}
+
+.up-prog__msg--error {
+  border-left-color: var(--red);
+  color: var(--red);
+}
+
+/* Stats */
+
+.up-prog__stats {
+
+  display: flex;
+  justify-content: space-between;
+
+  gap: 14px;
+
+  padding: 14px;
+
+  background: #0f1f18;
+
+  border: 1px solid #1b3a2e;
+
+  border-radius: 8px;
+
+}
+
+.up-prog__stat {
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+}
+
+.up-prog__stat-label {
+
+  font-size: 11px;
+  color: var(--text2);
+
+}
+
+.up-prog__stat-value {
+
+  font-size: 15px;
+  font-weight: 700;
+
+  color: var(--green);
+
+}
+
+/* Buttons */
+
+.up-prog__actions {
+
+  display: flex;
+  gap: 10px;
+
+}
+
+.up-prog__btn {
+
+  flex: 1;
+
+  padding: 12px 20px;
+
+  border-radius: 8px;
+
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all .2s ease;
+
+  border: none;
+
+}
+
+/* start */
+
+.up-prog__btn--start {
+
+  background: linear-gradient(135deg,#4f7cff,#6b8fff);
+
+  color: white;
+
+}
+
+.up-prog__btn--start:hover {
+
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(79,124,255,.4);
+
+}
+
+/* cancel */
+
+.up-prog__btn--cancel {
+
+  background: var(--surf2);
+
+  border: 1px solid var(--red);
+
+  color: var(--red);
+
+}
+
+.up-prog__btn--cancel:hover {
+
+  background: rgba(245,101,101,.1);
+
+}
+
+/* done */
+
+.up-prog__btn--done {
+
+  background: linear-gradient(135deg,#3ecf8e,#5cdba0);
+
+  color: #052814;
+
+}
+
+.up-prog__btn--done:hover {
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 6px 14px rgba(62,207,142,.35);
+
+}
